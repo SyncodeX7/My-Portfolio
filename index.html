@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya (SyncodeX7) — 13 y/o Systems &amp; Graphics Developer</title>
+  
+  <!-- SEO & Social Meta -->
+  <meta name="description" content="Portfolio of Aditya (SyncodeX7) — 13-year-old systems programmer, firmware security researcher, and graphics developer building bare-metal UEFI bootloaders, SMM memory forensics tooling, zero-allocation Rust engines, and real-time Vulkan simulations.">
+  <meta name="keywords" content="Aditya, SyncodeX7, Systems Programming, SMM Forensics, Firmware Security, UEFI, NASM, Rust, Vulkan, C++, Real-Time Graphics, 13 year old developer">
+  <meta name="author" content="Aditya (SyncodeX7)">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://syncodex7.pages.dev/">
+  <meta property="og:title" content="Aditya (SyncodeX7) — Systems, Firmware &amp; Graphics">
+  <meta property="og:description" content="13-year-old systems developer building SMM forensics tools, UEFI bootloaders, relativistic Vulkan simulations, and zero-allocation Rust engines.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/SyncodeX7/Black-Hole/master/docs/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aditya (SyncodeX7) — Systems &amp; Graphics Developer">
+  <meta name="twitter:description" content="Bare-metal UEFI bootloaders, SMM physical-memory forensics, relativistic Vulkan shaders, and sub-microsecond Rust matching engines.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2307080b' stroke='%2338bdf8' stroke-width='6'/><circle cx='50' cy='50' r='18' fill='%23000' stroke='%23f59e0b' stroke-width='4'/><path d='M28 50 A22 22 0 0 1 72 50' stroke='%2338bdf8' stroke-width='4' fill='none'/></svg>">
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN with Obsidian Cyber Palette -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: '#07080b',
+              800: '#131824',
+              850: '#0e121b',
+              900: '#0a0d14',
+              950: '#050608',
+            }
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+            sans: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-obsidian text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Custom Cursor Ambient Glow Follower -->
+  <div id="cursor-glow" class="cursor-glow hidden md:block" aria-hidden="true"></div>
+
+  <!-- Background Cyber Ambient & Noise Grids -->
+  <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-cyber-grid bg-[size:48px_48px] opacity-[0.035]"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 backdrop-blur-md bg-obsidian-900/80 border-b border-white/[0.06]" id="main-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Monogram Logo -->
+      <a href="#" class="group flex items-center space-x-3 text-sm font-mono tracking-tight" aria-label="Aditya / SyncodeX7 Home">
+        <div class="relative w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/20 to-amber-500/20 border border-white/10 flex items-center justify-center font-bold text-cyan-400 group-hover:border-cyan-500/50 transition-colors">
+          <span>SX</span>
+          <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-obsidian-900 animate-pulse"></span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-semibold text-white tracking-wide group-hover:text-cyan-400 transition-colors">Aditya <span class="text-white/40 font-normal">//</span> SyncodeX7</span>
+          <span class="text-[10px] text-white/50 tracking-wider uppercase font-mono">13 y/o &bull; 8th Grade Systems Dev</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-xs font-mono font-medium text-white/70">
+        <a href="#projects" class="nav-link px-3 py-1.5 rounded-md hover:text-white hover:bg-white/[0.04] transition-all">Projects</a>
+        <a href="#about" class="nav-link px-3 py-1.5 rounded-md hover:text-white hover:bg-white/[0.04] transition-all">About</a>
+        <a href="#focus" class="nav-link px-3 py-1.5 rounded-md hover:text-white hover:bg-white/[0.04] transition-all">Focus</a>
+        <a href="#workbench" class="nav-link px-3 py-1.5 rounded-md hover:text-white hover:bg-white/[0.04] transition-all">Workbench</a>
+        <a href="#contact" class="nav-link px-3 py-1.5 rounded-md hover:text-white hover:bg-white/[0.04] transition-all">Contact</a>
+      </nav>
+
+      <!-- Right Action Items: Cmd+K & GitHub & Mobile Toggle -->
+      <div class="flex items-center space-x-2.5">
+        
+        <!-- Live Command Palette Trigger -->
+        <button id="cmd-palette-btn" class="flex items-center space-x-2 px-2.5 py-1.5 text-xs font-mono bg-white/[0.04] hover:bg-white/[0.08] text-white/70 hover:text-white border border-white/10 rounded-lg transition-all shadow-sm group" title="Open Command Palette (Ctrl+K / Cmd+K)">
+          <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span class="hidden sm:inline text-white/60 group-hover:text-white/90">Menu</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-white/10 rounded text-cyan-300 border border-white/10">⌘K</span>
+        </button>
+
+        <!-- GitHub Profile Direct Link -->
+        <a href="https://github.com/SyncodeX7" target="_blank" rel="noopener noreferrer" class="p-2 text-white/70 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors border border-transparent hover:border-white/10" aria-label="GitHub Profile @SyncodeX7" title="GitHub: @SyncodeX7">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/[0.06]" aria-label="Open Mobile Menu">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.06] bg-obsidian-950/95 backdrop-blur-xl px-4 py-4 space-y-2 font-mono text-sm">
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-white/[0.05] text-white/80 hover:text-white">Projects</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-white/[0.05] text-white/80 hover:text-white">About Aditya</a>
+      <a href="#focus" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-white/[0.05] text-white/80 hover:text-white">Engineering Focus</a>
+      <a href="#workbench" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-white/[0.05] text-white/80 hover:text-white">Toolchain &amp; Workbench</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-white/[0.05] text-white/80 hover:text-white">Contact &amp; Terminal</a>
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+        <span class="text-xs text-white/50">13 y/o &bull; Systems &amp; Graphics Dev</span>
+        <button onclick="openCommandPalette()" class="px-2 py-1 text-xs bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 rounded">Cmd+K</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION with Schwarzschild Black Hole Accretion Disk Canvas -->
+    <section class="relative min-h-[94vh] flex items-center justify-center pt-24 pb-16 overflow-hidden" id="hero">
+      
+      <!-- Interactive Schwarzschild Raymarching Accretion Canvas -->
+      <canvas id="hero-blackhole-canvas" class="absolute inset-0 w-full h-full object-cover z-0 opacity-80 transition-opacity duration-1000" aria-label="Interactive simulation of Schwarzschild black hole gravitational lensing and accretion disk"></canvas>
+      
+      <!-- Vignette and Radial Fade Overlay -->
+      <div class="absolute inset-0 pointer-events-none z-[1] bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/60"></div>
+      <div class="absolute inset-0 pointer-events-none z-[1] bg-[radial-gradient(ellipse_at_center,rgba(7,8,11,0)_0%,rgba(7,8,11,0.75)_65%,rgba(7,8,11,0.98)_100%)]"></div>
+
+      <!-- Hero Content Container -->
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        
+        <!-- Status Badge: 13 y/o Systems & Graphics Developer • 8th Grade • Building from Scratch -->
+        <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md text-[11px] sm:text-xs font-mono tracking-wide mb-6 animate-fade-in shadow-lg">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="text-cyan-300 font-semibold">13 y/o Systems &amp; Graphics Developer</span>
+          <span class="text-white/30">&bull;</span>
+          <span class="text-amber-400 font-medium">8th Grade</span>
+          <span class="text-white/30">&bull;</span>
+          <span class="text-emerald-400 font-medium">Building from Scratch</span>
+        </div>
+
+        <!-- Hero Headline -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-sans font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-6">
+          Engineering Bare-Metal Firmware &amp; 
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-amber-300 to-amber-500">
+            Relativistic GPU Physics.
+          </span>
+        </h1>
+
+        <!-- High-craft Bio Subtitle -->
+        <p class="max-w-3xl text-base sm:text-lg text-slate-300/90 leading-relaxed font-sans font-normal mb-8">
+          I'm <span class="text-white font-medium">Aditya</span> (<span class="font-mono text-cyan-400">@SyncodeX7</span>) — a 13-year-old systems programmer, firmware security researcher, and graphics developer building bare-metal UEFI bootloaders, SMM physical-memory forensics tooling, zero-allocation Rust engines, and real-time Vulkan simulations between school classes.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+          
+          <!-- Primary CTA: Explore Projects -->
+          <a href="#projects" class="group relative inline-flex items-center space-x-2.5 px-6 py-3 rounded-xl bg-cyan-500 text-obsidian-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-cyan-400 transition-all duration-200 shadow-[0_0_25px_rgba(56,189,248,0.35)] hover:shadow-[0_0_35px_rgba(56,189,248,0.55)] transform hover:-translate-y-0.5">
+            <span>Explore Projects</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+
+          <!-- Secondary CTA: GitHub Profile -->
+          <a href="https://github.com/SyncodeX7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] text-white font-mono text-xs font-semibold tracking-wider border border-white/10 hover:border-white/20 transition-all duration-200 backdrop-blur-sm">
+            <svg class="w-4 h-4 text-white/80" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>GitHub Profile (@SyncodeX7)</span>
+            <span class="text-white/40">&nearr;</span>
+          </a>
+
+          <!-- Quick Copy Email Button with feedback -->
+          <button id="copy-email-btn" data-email="radityavardhan@proton.me" class="inline-flex items-center space-x-2 px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] text-white/80 hover:text-white font-mono text-xs border border-white/10 hover:border-white/20 transition-all duration-200">
+            <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+            </svg>
+            <span id="copy-email-text">radityavardhan@proton.me</span>
+          </button>
+
+        </div>
+
+        <!-- Quick Live Metrics Ribbon -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl pt-6 border-t border-white/[0.08]">
+          
+          <div class="glass-metric p-3.5 rounded-xl border border-white/[0.06] bg-obsidian-900/60 backdrop-blur-md text-left">
+            <div class="text-[10px] font-mono uppercase text-cyan-400 tracking-wider font-semibold">Firmware Ring</div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-white mt-0.5">Ring -2 (SMM)</div>
+            <div class="text-[11px] text-white/50 font-sans mt-0.5">EDK II &bull; OVMF Driver</div>
+          </div>
+
+          <div class="glass-metric p-3.5 rounded-xl border border-white/[0.06] bg-obsidian-900/60 backdrop-blur-md text-left">
+            <div class="text-[10px] font-mono uppercase text-amber-400 tracking-wider font-semibold">C Runtime Libc</div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-white mt-0.5">0 bytes</div>
+            <div class="text-[11px] text-white/50 font-sans mt-0.5">100% Pure NASM Assembly</div>
+          </div>
+
+          <div class="glass-metric p-3.5 rounded-xl border border-white/[0.06] bg-obsidian-900/60 backdrop-blur-md text-left">
+            <div class="text-[10px] font-mono uppercase text-emerald-400 tracking-wider font-semibold">Throughput</div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-white mt-0.5">&gt;11M ops/s</div>
+            <div class="text-[11px] text-white/50 font-sans mt-0.5">Zero-Allocation Rust LOB</div>
+          </div>
+
+          <div class="glass-metric p-3.5 rounded-xl border border-white/[0.06] bg-obsidian-900/60 backdrop-blur-md text-left">
+            <div class="text-[10px] font-mono uppercase text-violet-400 tracking-wider font-semibold">Geodesic Solver</div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-white mt-0.5">RK4 Vulkan</div>
+            <div class="text-[11px] text-white/50 font-sans mt-0.5">Schwarzschild Null Rays</div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Mouse Interactive Hint -->
+      <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex flex-col items-center pointer-events-none opacity-40 hover:opacity-80 transition-opacity">
+        <span class="text-[10px] font-mono tracking-widest uppercase text-white/70 mb-1">Accretion Disk Simulation &bull; Scroll Down</span>
+        <div class="w-4 h-6 rounded-full border border-white/30 flex items-start justify-center p-1">
+          <div class="w-1 h-1.5 bg-cyan-400 rounded-full animate-bounce"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FEATURED PROJECTS BENTO GRID -->
+    <section class="py-24 relative" id="projects">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Title & Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div>
+            <div class="inline-flex items-center space-x-2 text-xs font-mono text-cyan-400 uppercase tracking-widest mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              <span>Featured Engineering Works</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Production &amp; Research Bento Grid
+            </h2>
+          </div>
+
+          <!-- Project Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2 mt-6 md:mt-0 font-mono text-xs" id="project-filters">
+            <button class="filter-btn active px-3.5 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-300 transition-all" data-filter="all">All (5)</button>
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="security">Systems &amp; Security (2)</button>
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="graphics">Graphics &amp; Physics (2)</button>
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="performance">Tools &amp; Low-Latency (1)</button>
+          </div>
+        </div>
+
+        <!-- Bento Grid Container -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-container">
+          
+          <!-- BENTO ITEM 1 (FEATURED FLAGSHIP 2-SPAN CARD): snapshot-forensics -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden md:col-span-2 lg:col-span-2" data-category="security">
+            
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 via-amber-400 to-emerald-400 opacity-90"></div>
+            
+            <div class="p-7 sm:p-8">
+              
+              <!-- Header with Flagship Pill -->
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-wider">Featured Flagship &bull; Firmware Security</span>
+                      <span class="px-2 py-0.5 text-[9px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full font-bold">Ring -2 SMM</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-cyan-300 transition-colors">snapshot-forensics</h3>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                  <span class="px-2.5 py-1 text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 rounded-md">
+                    C &bull; EDK II / OVMF
+                  </span>
+                </div>
+              </div>
+
+              <!-- Project Description -->
+              <p class="text-sm font-sans text-slate-300 leading-relaxed mb-6">
+                Periodic firmware-level physical-memory snapshots from System Management Mode (SMM): QEMU Q35 + EDK II/OVMF, Volatility 3 validation, benchmark tooling, GNOME Boxes support, and an interactive web GUI. Operates at Ring -2 below the OS kernel, allowing uncheatable memory extraction for kernel rootkit detection and forensic analysis.
+              </p>
+
+              <!-- INTERACTIVE VISUAL ARCHITECTURE PIPELINE DIAGRAM -->
+              <div class="mb-6 p-4 rounded-xl bg-black/60 border border-white/[0.08]">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-mono uppercase text-white/50 tracking-wider font-semibold flex items-center space-x-1.5">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                    <span>Architecture Execution Pipeline</span>
+                  </span>
+                  <span class="text-[10px] font-mono text-white/40">Interactive Firmware Trace</span>
+                </div>
+
+                <!-- Pipeline Steps Flow -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-center font-mono text-xs">
+                  
+                  <div class="pipeline-step p-2.5 rounded-lg bg-obsidian-800/90 border border-cyan-500/30 text-left">
+                    <div class="text-[10px] text-cyan-400 font-bold">01 // PLATFORM</div>
+                    <div class="text-white font-medium mt-0.5">QEMU Q35</div>
+                    <div class="text-[10px] text-white/50">EDK II / OVMF Boot</div>
+                  </div>
+
+                  <div class="pipeline-step p-2.5 rounded-lg bg-obsidian-800/90 border border-amber-500/30 text-left">
+                    <div class="text-[10px] text-amber-400 font-bold">02 // SMM TRIGGER</div>
+                    <div class="text-white font-medium mt-0.5">Periodic SMI</div>
+                    <div class="text-[10px] text-white/50">Ring -2 Execution</div>
+                  </div>
+
+                  <div class="pipeline-step p-2.5 rounded-lg bg-obsidian-800/90 border border-emerald-500/30 text-left">
+                    <div class="text-[10px] text-emerald-400 font-bold">03 // FORENSICS</div>
+                    <div class="text-white font-medium mt-0.5">Volatility 3</div>
+                    <div class="text-[10px] text-white/50">DKOM &amp; Struct Audit</div>
+                  </div>
+
+                  <div class="pipeline-step p-2.5 rounded-lg bg-obsidian-800/90 border border-violet-500/30 text-left">
+                    <div class="text-[10px] text-violet-400 font-bold">04 // MONITOR</div>
+                    <div class="text-white font-medium mt-0.5">Web GUI</div>
+                    <div class="text-[10px] text-white/50">GNOME Boxes &bull; Metrics</div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Tech Tag Chips -->
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="tag-chip">SMM (Ring -2)</span>
+                <span class="tag-chip">EDK II</span>
+                <span class="tag-chip">QEMU Q35</span>
+                <span class="tag-chip">OVMF</span>
+                <span class="tag-chip">Volatility 3</span>
+                <span class="tag-chip">C</span>
+                <span class="tag-chip">Memory Forensics</span>
+                <span class="tag-chip">Web GUI</span>
+              </div>
+
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-7 sm:px-8 py-4 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between">
+              <button onclick="openProjectModal('snapshot')" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center space-x-1 font-semibold group/btn">
+                <span>View Full Forensic Spec</span>
+                <span class="group-hover/btn:translate-x-0.5 transition-transform">&rarr;</span>
+              </button>
+              
+              <a href="https://github.com/SyncodeX7/snapshot-forensics" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 text-xs font-mono text-white/90 hover:text-white px-3.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-colors font-medium">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>SyncodeX7/snapshot-forensics</span>
+                <span class="text-cyan-400">&nearr;</span>
+              </a>
+            </div>
+
+          </article>
+
+          <!-- BENTO ITEM 2 (VISUAL CARD): Black-Hole -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="graphics">
+            
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-400 to-rose-400 opacity-90"></div>
+
+            <div class="p-7">
+              
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-mono text-amber-400 font-bold uppercase tracking-wider">Featured Visual Card</span>
+                    <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors">Black-Hole</h3>
+                  </div>
+                </div>
+
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20 rounded-md">
+                  C++ &bull; Vulkan
+                </span>
+              </div>
+
+              <p class="text-xs font-sans text-slate-300 leading-relaxed mb-5">
+                A real-time, physically-based visualizer of light (null geodesics) around a Schwarzschild black hole. Integrates exact orbit equations on the GPU via Vulkan compute shaders with Shakura-Sunyaev accretion disk, Doppler beaming, and gravitational redshift.
+              </p>
+
+              <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70 mb-5">
+                <div><span class="text-amber-400">&bull;</span> Solver: Runge-Kutta 4 (RK4)</div>
+                <div><span class="text-amber-400">&bull;</span> Relativistic Doppler Beaming</div>
+                <div><span class="text-amber-400">&bull;</span> Shakura-Sunyaev Optically Thin Disk</div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="tag-chip">C++20</span>
+                <span class="tag-chip">Vulkan</span>
+                <span class="tag-chip">GLSL</span>
+                <span class="tag-chip">General Relativity</span>
+              </div>
+
+            </div>
+
+            <div class="px-7 py-3.5 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between">
+              <button onclick="openProjectModal('blackhole')" class="text-xs font-mono text-amber-400 hover:text-amber-300 font-semibold">
+                Details &rarr;
+              </button>
+              <a href="https://github.com/SyncodeX7/Black-Hole" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
+                <span>GitHub Repo</span>
+                <span>&nearr;</span>
+              </a>
+            </div>
+
+          </article>
+
+          <!-- BENTO ITEM 3: My-Sun-Simulation -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="graphics">
+            
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-500 to-rose-500 opacity-90"></div>
+
+            <div class="p-7">
+              
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.07 7.07l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-mono text-rose-400 font-bold uppercase tracking-wider">Atmospheric Raymarching</span>
+                    <h3 class="text-xl font-bold text-white group-hover:text-rose-300 transition-colors">My-Sun-Simulation</h3>
+                  </div>
+                </div>
+
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-rose-500/10 text-rose-300 border border-rose-500/20 rounded-md">
+                  C++ &bull; Vulkan
+                </span>
+              </div>
+
+              <p class="text-xs font-sans text-slate-300 leading-relaxed mb-5">
+                A C++ Vulkan project that renders a dynamic, realistic Sun with solar flares, granulation convection cells using 3D Simplex noise, sunspot umbra/penumbra structures, and coronal atmospheric limb darkening.
+              </p>
+
+              <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70 mb-5">
+                <div><span class="text-rose-400">&bull;</span> Dynamic 3D Noise Convection Cells</div>
+                <div><span class="text-rose-400">&bull;</span> Solar Prominences &amp; Limb Flares</div>
+                <div><span class="text-rose-400">&bull;</span> SPIR-V Pipeline &bull; GLFW 3.4</div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="tag-chip">Vulkan</span>
+                <span class="tag-chip">C++17</span>
+                <span class="tag-chip">Raymarching</span>
+                <span class="tag-chip">SPIR-V</span>
+              </div>
+
+            </div>
+
+            <div class="px-7 py-3.5 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between">
+              <button onclick="openProjectModal('sun')" class="text-xs font-mono text-rose-400 hover:text-rose-300 font-semibold">
+                Details &rarr;
+              </button>
+              <a href="https://github.com/SyncodeX7/My-Sun-Simulation" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
+                <span>GitHub Repo</span>
+                <span>&nearr;</span>
+              </a>
+            </div>
+
+          </article>
+
+          <!-- BENTO ITEM 4: My-UEFI-Bootloader -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="security">
+            
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-400 to-cyan-400 opacity-90"></div>
+
+            <div class="p-7">
+              
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">Bare-Metal Firmware</span>
+                    <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">My-UEFI-Bootloader</h3>
+                  </div>
+                </div>
+
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 rounded-md">
+                  x86_64 NASM
+                </span>
+              </div>
+
+              <p class="text-xs font-sans text-slate-300 leading-relaxed mb-5">
+                Lightweight, standalone x86_64 UEFI boot manager written entirely in NASM assembly without external C runtime, libc, GNU-EFI, or EDK2 wrappers. Parses Boot Loader Specification (<code class="text-emerald-300 font-mono text-xs">\loader\entries\*.conf</code>) and chain-loads images.
+              </p>
+
+              <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70 mb-5">
+                <div><span class="text-emerald-400">&bull;</span> 100% Pure NASM Assembly</div>
+                <div><span class="text-emerald-400">&bull;</span> Systemd-boot compatible configuration</div>
+                <div><span class="text-emerald-400">&bull;</span> MEDIA_DEVICE_PATH chain-loading</div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="tag-chip">Assembly</span>
+                <span class="tag-chip">UEFI 2.x</span>
+                <span class="tag-chip">Bare-Metal</span>
+                <span class="tag-chip">PE/COFF</span>
+              </div>
+
+            </div>
+
+            <div class="px-7 py-3.5 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between">
+              <button onclick="openProjectModal('bootloader')" class="text-xs font-mono text-emerald-400 hover:text-emerald-300 font-semibold">
+                Details &rarr;
+              </button>
+              <a href="https://github.com/SyncodeX7/My-UEFI-Bootloader" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
+                <span>GitHub Repo</span>
+                <span>&nearr;</span>
+              </a>
+            </div>
+
+          </article>
+
+          <!-- BENTO ITEM 5: Limit-Order-Book -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="performance">
+            
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 to-indigo-400 opacity-90"></div>
+
+            <div class="p-7">
+              
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider">HFT &bull; Low Latency</span>
+                    <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">Limit-Order-Book</h3>
+                  </div>
+                </div>
+
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 rounded-md">
+                  Rust 2021
+                </span>
+              </div>
+
+              <p class="text-xs font-sans text-slate-300 leading-relaxed mb-5">
+                An institutional-grade, deterministic, ultra-low-latency matching engine and Limit Order Book (LOB) in Rust. Engineered with a zero-allocation hot path and cache-aligned ring buffers for high-frequency trading.
+              </p>
+
+              <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70 mb-5">
+                <div><span class="text-cyan-400">&bull;</span> Latency: 50–60ns p50 floor</div>
+                <div><span class="text-cyan-400">&bull;</span> Throughput: &gt;11M ops/sec</div>
+                <div><span class="text-cyan-400">&bull;</span> Zero Heap Allocations in Hot Path</div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="tag-chip">Rust</span>
+                <span class="tag-chip">Zero-Allocation</span>
+                <span class="tag-chip">LOB Microstructure</span>
+                <span class="tag-chip">Cache-Line</span>
+              </div>
+
+            </div>
+
+            <div class="px-7 py-3.5 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between">
+              <button onclick="openProjectModal('lob')" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 font-semibold">
+                Details &rarr;
+              </button>
+              <a href="https://github.com/SyncodeX7/Limit-Order-Book" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
+                <span>GitHub Repo</span>
+                <span>&nearr;</span>
+              </a>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION: ADITYA'S STORY & BACKGROUND -->
+    <section class="py-24 relative bg-obsidian-950/80 border-t border-white/[0.06]" id="about">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left: Story Narrative -->
+          <div class="lg:col-span-7 space-y-6">
+            
+            <div class="inline-flex items-center space-x-2 text-xs font-mono text-cyan-400 uppercase tracking-widest">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              <span>About Aditya // SyncodeX7</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              13 Years Old. 8th Grade. Building from the Silicon Up.
+            </h2>
+
+            <div class="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed font-sans">
+              <p>
+                While most 8th graders are playing video games, I spend my evenings dissecting x86_64 CPU manuals, implementing UEFI firmware protocols from scratch in pure NASM assembly, and running numerical integrators on the GPU with Vulkan.
+              </p>
+              <p>
+                My passion is <strong class="text-white">mechanical sympathy</strong>: understanding the machine so deeply that there is no magic between my code and the silicon. Whether it's inspecting memory at <strong class="text-cyan-300">Ring -2 (System Management Mode)</strong> to detect stealthy kernel rootkits, optimizing Rust structs to fit perfectly in 64-byte L1 cache lines, or formulating Runge-Kutta numerical solvers to simulate light bending around an event horizon.
+              </p>
+              <p>
+                I believe that building real systems from the ground up—without relying on heavy frameworks or bloated abstractions—is the best way to master computer science.
+              </p>
+            </div>
+
+            <!-- Highlights Checklist -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-mono text-xs">
+              <div class="flex items-center space-x-2 text-white/80">
+                <span class="text-cyan-400">&check;</span>
+                <span>Self-taught Low-Level &amp; Firmware Engineer</span>
+              </div>
+              <div class="flex items-center space-x-2 text-white/80">
+                <span class="text-cyan-400">&check;</span>
+                <span>Firmware Security &amp; SMM Research</span>
+              </div>
+              <div class="flex items-center space-x-2 text-white/80">
+                <span class="text-cyan-400">&check;</span>
+                <span>Vulkan Compute &amp; Numerical Relativity</span>
+              </div>
+              <div class="flex items-center space-x-2 text-white/80">
+                <span class="text-cyan-400">&check;</span>
+                <span>Zero-Allocation Rust HFT Architecture</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Visual Terminal Card / Specs -->
+          <div class="lg:col-span-5">
+            <div class="p-6 rounded-2xl bg-black/80 border border-white/10 font-mono text-xs shadow-2xl relative overflow-hidden">
+              <div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none"></div>
+
+              <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+                <span class="text-cyan-400 font-bold">&gt; id aditya</span>
+                <span class="text-[10px] text-white/40">uid=1000(aditya) gid=1000</span>
+              </div>
+
+              <div class="space-y-2.5 text-white/70">
+                <div><span class="text-white/40">Age:</span> <span class="text-emerald-400 font-semibold">13 years old</span></div>
+                <div><span class="text-white/40">Grade:</span> <span class="text-white font-medium">8th Grade</span></div>
+                <div><span class="text-white/40">Handle:</span> <span class="text-cyan-300 font-medium">@SyncodeX7</span></div>
+                <div><span class="text-white/40">Primary Dialect:</span> <span class="text-amber-300 font-medium">C, C++20, Rust, x86_64 NASM</span></div>
+                <div><span class="text-white/40">Specialty:</span> <span class="text-white">Firmware Security, SMM, Vulkan</span></div>
+                <div><span class="text-white/40">Philosophy:</span> <span class="text-slate-300 italic">"No libc. No bloat. Pure determinism."</span></div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px]">
+                <span class="text-emerald-400 flex items-center space-x-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>Active &bull; Building Daily</span>
+                </span>
+                <a href="https://github.com/SyncodeX7" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
+                  github.com/SyncodeX7 &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CORE SPECIALIZATIONS / ENGINEERING PILLARS -->
+    <section class="py-24 relative border-t border-white/[0.06]" id="focus">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+          <div>
+            <div class="inline-flex items-center space-x-2 text-xs font-mono text-cyan-400 uppercase tracking-widest mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              <span>Engineering Pillars</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Specialized Engineering Domains
+            </h2>
+          </div>
+          <p class="mt-4 md:mt-0 text-sm font-sans text-slate-400 max-w-md">
+            Direct hardware manipulation, firmware security research, and physically grounded GPU computations.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Pillar 1: Bare-Metal & Firmware Security -->
+          <div class="focus-card group relative p-8 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.08] hover:border-cyan-500/40 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+              </svg>
+            </div>
+            <div class="text-xs font-mono text-cyan-400 tracking-wider uppercase mb-2">01 // Bare-Metal &amp; SMM Security</div>
+            <h3 class="text-xl font-bold text-white mb-3">Firmware, SMM &amp; Forensics</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+              x86_64 architecture privilege rings, System Management Mode (Ring -2), periodic SMI timers, EDK II/OVMF firmware drivers, and uncheatable physical memory forensics.
+            </p>
+            <ul class="space-y-2 text-xs font-mono text-white/70 border-t border-white/[0.06] pt-4">
+              <li class="flex items-center space-x-2">
+                <span class="text-cyan-400">&gt;</span>
+                <span>Ring -2 SMM Forensics Engine</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <span class="text-cyan-400">&gt;</span>
+                <span>EDK II / OVMF Q35 Driver Integration</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <span class="text-cyan-400">&gt;</span>
+                <span>Pure NASM UEFI Bootloader (Zero Libc)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 2: Real-Time Graphics & Relativistic Physics -->
+          <div class="focus-card group relative p-8 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.08] hover:border-amber-500/40 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+              </svg>
+            </div>
+            <div class="text-xs font-mono text-amber-400 tracking-wider uppercase mb-2">02 // GPU Compute &amp; Physics</div>
+            <h3 class="text-xl font-bold text-white mb-3">Vulkan &amp; Relativistic Simulation</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+              Formulating and solving physical differential equations in real time on GPUs. Exploiting Vulkan compute and graphics pipelines for astrophysical and atmospheric phenomena.
+            </p>
+            <ul class="space-y-2 text-xs font-mono text-white/70 border-t border-white/[0.06] pt-4">
+              <li class="flex items-center space-x-2">
+                <span class="text-amber-400">&gt;</span>
+                <span>Null-geodesic Runge-Kutta 4 (RK4) raytracing</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <span class="text-amber-400">&gt;</span>
+                <span>Shakura-Sunyaev disk &amp; Doppler beaming</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <span class="text-amber-400">&gt;</span>
+                <span>Volumetric 3D raymarching &amp; Simplex noise</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 3: Ultra-Low Latency Systems -->
+          <div class="focus-card group relative p-8 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.08] hover:border-emerald-500/40 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <div class="text-xs font-mono text-emerald-400 tracking-wider uppercase mb-2">03 // Ultra-Low Latency</div>
+            <h3 class="text-xl font-bold text-white mb-3">Rust &amp; High-Frequency Systems</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+              Engineering order execution algorithms and matching engines with deterministic execution guarantees. Maximizing CPU cache utilization and eliminating runtime allocations.
+            </p>
+            <ul class="space-y-2 text-xs font-mono text-white/70 border-t border-white/[0.06] pt-4">
+              <li class="flex items-center space-x-2">
+                <span class="text-emerald-400">&gt;</span>
+                <span>Zero-allocation hot paths &amp; arena memory</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <span class="text-emerald-400">&gt;</span>
+                <span>L1/L2 cache line alignment &amp; false sharing immunity</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <span class="text-emerald-400">&gt;</span>
+                <span>Sub-60ns p50 latency order matching</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WORKBENCH & TOOLCHAIN MATRIX -->
+    <section class="py-24 relative bg-obsidian-950/70 border-t border-white/[0.06]" id="workbench">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+          <div>
+            <div class="inline-flex items-center space-x-2 text-xs font-mono text-cyan-400 uppercase tracking-widest mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              <span>Systems Toolchain</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Production Stack &amp; Profiling Workbench
+            </h2>
+          </div>
+          <div class="mt-4 md:mt-0 font-mono text-xs text-white/50">
+            Target Environments: Linux / POSIX &bull; AMD64 &bull; Vulkan 1.3
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <div class="p-6 rounded-xl bg-obsidian-900/70 border border-white/[0.08]">
+            <div class="text-xs font-mono text-cyan-400 uppercase font-semibold mb-4">01 / Low-Level Languages</div>
+            <div class="space-y-3 font-mono text-xs">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">Rust 2021 Edition</span>
+                <span class="text-cyan-400">Zero-Cost Abstractions</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">C &amp; C++20</span>
+                <span class="text-blue-400">Firmware &amp; Vulkan</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">x86_64 NASM</span>
+                <span class="text-amber-400">Bare-Metal UEFI</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">GLSL / SPIR-V</span>
+                <span class="text-rose-400">GPU Compute</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-xl bg-obsidian-900/70 border border-white/[0.08]">
+            <div class="text-xs font-mono text-amber-400 uppercase font-semibold mb-4">02 / Platforms &amp; APIs</div>
+            <div class="space-y-3 font-mono text-xs">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">Vulkan 1.2 / 1.3</span>
+                <span class="text-amber-400">Explicit Memory &amp; Queues</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">EDK II &amp; OVMF</span>
+                <span class="text-emerald-400">UEFI Firmware</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">SMM Architecture</span>
+                <span class="text-cyan-400">Ring -2 Execution</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">Linux &amp; POSIX</span>
+                <span class="text-violet-400">Kernel Syscalls &amp; Epoll</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-xl bg-obsidian-900/70 border border-white/[0.08]">
+            <div class="text-xs font-mono text-emerald-400 uppercase font-semibold mb-4">03 / Profiling &amp; Emulation</div>
+            <div class="space-y-3 font-mono text-xs">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">QEMU Q35 + Boxes</span>
+                <span class="text-emerald-400">Hardware Emulation</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">Volatility 3</span>
+                <span class="text-cyan-400">Memory Forensics</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">RenderDoc &amp; GDB</span>
+                <span class="text-rose-400">Pipeline Debugging</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/[0.04]">
+                <span class="text-white font-medium">Linux perf</span>
+                <span class="text-amber-400">Flamegraphs &amp; L1 Misses</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT, TERMINAL & SECURITY SECTION -->
+    <section class="py-24 relative border-t border-white/[0.06] bg-obsidian-950/90" id="contact">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center space-x-2 text-xs font-mono text-cyan-400 uppercase tracking-widest mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              <span>Direct Link &bull; Open for Collaboration</span>
+            </div>
+            
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
+              Let's Build Systems at the Limits of Hardware.
+            </h2>
+            
+            <p class="text-base text-slate-300 leading-relaxed mb-8 max-w-xl">
+              I am open to collaborating with experienced systems engineers, firmware researchers, and graphics developers. If you have interesting low-level challenges, firmware architecture ideas, or research projects, reach out!
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              
+              <div class="p-4 rounded-xl bg-obsidian-900/80 border border-white/[0.08] flex items-center space-x-4">
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono text-white/50 uppercase">Primary Contact</div>
+                  <a href="mailto:radityavardhan@proton.me" class="text-xs font-mono text-cyan-300 hover:underline font-semibold">
+                    radityavardhan@proton.me
+                  </a>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-obsidian-900/80 border border-white/[0.08] flex items-center space-x-4">
+                <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono text-white/50 uppercase">GitHub Profile</div>
+                  <a href="https://github.com/SyncodeX7" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-amber-300 hover:underline font-semibold">
+                    github.com/SyncodeX7
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Terminal Live Box -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-black/90 border border-white/10 shadow-2xl overflow-hidden font-mono text-xs">
+              
+              <div class="px-4 py-3 bg-white/[0.04] border-b border-white/[0.08] flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <div class="text-white/40 text-[11px]">aditya@syncodex7-box:~</div>
+                <div class="flex items-center space-x-1.5 text-emerald-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span class="text-[10px]">LIVE</span>
+                </div>
+              </div>
+
+              <div class="p-5 space-y-3.5 text-slate-300 leading-relaxed">
+                <div>
+                  <span class="text-cyan-400 font-semibold">$</span> <span class="text-white">whoami</span>
+                  <div class="text-emerald-400 mt-1">&gt; Aditya (SyncodeX7) &bull; 13 y/o Systems &amp; Graphics Developer</div>
+                </div>
+
+                <div>
+                  <span class="text-cyan-400 font-semibold">$</span> <span class="text-white">cat /etc/developer_info</span>
+                  <div class="text-slate-400 mt-1 pl-2 border-l border-white/10 text-[11px] space-y-1">
+                    <div><span class="text-white/60">Education:</span> 8th Grade Student</div>
+                    <div><span class="text-white/60">Location:</span> India (IST / UTC+5:30)</div>
+                    <div><span class="text-white/60">Local Time:</span> <span id="terminal-live-time" class="text-amber-300 font-bold">--:--:-- IST</span></div>
+                    <div><span class="text-white/60">Deployment:</span> Cloudflare Pages (<code class="text-cyan-300">pages.dev</code>)</div>
+                  </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between">
+                  <button onclick="copyToClipboard('radityavardhan@proton.me')" class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center space-x-1.5 text-[11px]">
+                    <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                    </svg>
+                    <span>Copy Email</span>
+                  </button>
+
+                  <a href="https://github.com/SyncodeX7" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 transition-colors flex items-center space-x-1.5 text-[11px]">
+                    <span>Open GitHub</span>
+                    <span>&nearr;</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-10 border-t border-white/[0.08] bg-obsidian-950 font-mono text-xs text-white/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center space-x-2">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span class="text-white/80">Aditya // SyncodeX7</span>
+        <span class="text-white/30">&bull;</span>
+        <span>Pure Semantic HTML5, Modern CSS3 &amp; WebGL &bull; Cloudflare Pages</span>
+      </div>
+
+      <div class="flex items-center space-x-6">
+        <a href="#hero" class="hover:text-cyan-400 transition-colors">&uarr; Top</a>
+        <a href="https://github.com/SyncodeX7" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
+        <a href="mailto:radityavardhan@proton.me" class="hover:text-cyan-400 transition-colors">ProtonMail</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE COMMAND PALETTE MODAL (Ctrl+K / Cmd+K) -->
+  <div id="cmd-palette-modal" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-20 px-4 backdrop-blur-md bg-black/70 animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title">
+    <div class="fixed inset-0" onclick="closeCommandPalette()" aria-hidden="true"></div>
+
+    <div class="relative w-full max-w-xl bg-obsidian-900 border border-white/20 rounded-2xl shadow-2xl overflow-hidden font-mono z-10">
+      
+      <div class="p-4 border-b border-white/10 flex items-center space-x-3 bg-white/[0.02]">
+        <svg class="w-5 h-5 text-cyan-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input id="cmd-input" type="text" placeholder="Type a command or jump to section... (e.g. projects, snapshot, about, email)" class="w-full bg-transparent text-sm text-white focus:outline-none placeholder:text-white/40" autocomplete="off" spellcheck="false">
+        <span class="px-2 py-0.5 text-[10px] bg-white/10 text-white/60 rounded border border-white/10">ESC</span>
+      </div>
+
+      <div id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1 text-xs">
+        
+        <div class="px-3 py-1.5 text-[10px] uppercase tracking-wider text-white/40 font-bold">Navigation</div>
+        
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="goto" data-target="#projects">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-cyan-400">&gt;</span>
+            <span>Jump to Bento Projects</span>
+          </div>
+          <span class="text-[10px] text-white/40">Section</span>
+        </button>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="goto" data-target="#about">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-cyan-400">&gt;</span>
+            <span>About Aditya (13 y/o Systems Dev)</span>
+          </div>
+          <span class="text-[10px] text-white/40">Section</span>
+        </button>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="goto" data-target="#focus">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-cyan-400">&gt;</span>
+            <span>Jump to Engineering Pillars</span>
+          </div>
+          <span class="text-[10px] text-white/40">Section</span>
+        </button>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="goto" data-target="#contact">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-cyan-400">&gt;</span>
+            <span>Jump to Contact &amp; Terminal</span>
+          </div>
+          <span class="text-[10px] text-white/40">Section</span>
+        </button>
+
+        <div class="px-3 py-1.5 text-[10px] uppercase tracking-wider text-white/40 font-bold mt-2">Projects &amp; Repositories</div>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/snapshot-forensics">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-cyan-400">&bull;</span>
+            <span>Open snapshot-forensics Repo</span>
+          </div>
+          <span class="text-[10px] text-white/40">GitHub &nearr;</span>
+        </button>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/Black-Hole">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-amber-400">&bull;</span>
+            <span>Open Black-Hole (Vulkan) Repo</span>
+          </div>
+          <span class="text-[10px] text-white/40">GitHub &nearr;</span>
+        </button>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/My-Sun-Simulation">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-rose-400">&bull;</span>
+            <span>Open My-Sun-Simulation Repo</span>
+          </div>
+          <span class="text-[10px] text-white/40">GitHub &nearr;</span>
+        </button>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/My-UEFI-Bootloader">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-emerald-400">&bull;</span>
+            <span>Open My-UEFI-Bootloader (NASM) Repo</span>
+          </div>
+          <span class="text-[10px] text-white/40">GitHub &nearr;</span>
+        </button>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/Limit-Order-Book">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-indigo-400">&bull;</span>
+            <span>Open Limit-Order-Book (Rust) Repo</span>
+          </div>
+          <span class="text-[10px] text-white/40">GitHub &nearr;</span>
+        </button>
+
+        <div class="px-3 py-1.5 text-[10px] uppercase tracking-wider text-white/40 font-bold mt-2">Actions</div>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="copy" data-text="radityavardhan@proton.me">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-emerald-400">&amp;</span>
+            <span>Copy Contact Email (radityavardhan@proton.me)</span>
+          </div>
+          <span class="text-[10px] text-white/40">Clipboard</span>
+        </button>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-emerald-400">&amp;</span>
+            <span>View Aditya's GitHub Profile</span>
+          </div>
+          <span class="text-[10px] text-white/40">Profile &nearr;</span>
+        </button>
+
+      </div>
+
+      <div class="p-3 bg-black/40 border-t border-white/10 text-[11px] text-white/40 flex items-center justify-between">
+        <span>Navigate with <kbd class="px-1 py-0.5 bg-white/10 rounded text-white/70">↑</kbd> <kbd class="px-1 py-0.5 bg-white/10 rounded text-white/70">↓</kbd></span>
+        <span>Select with <kbd class="px-1 py-0.5 bg-white/10 rounded text-white/70">Enter</kbd></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE DEEP DIVE MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 backdrop-blur-md bg-black/75 animate-fade-in" role="dialog" aria-modal="true">
+    <div class="fixed inset-0" onclick="closeProjectModal()" aria-hidden="true"></div>
+    <div class="relative w-full max-w-3xl bg-obsidian-900 border border-white/20 rounded-2xl shadow-2xl overflow-hidden font-mono z-10 max-h-[90vh] flex flex-col">
+      
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+        <div class="flex items-center space-x-3">
+          <div id="modal-badge" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+            SPECIFICATION
+          </div>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-white">Project Title</h3>
+        </div>
+        <button onclick="closeProjectModal()" class="p-1.5 text-white/50 hover:text-white rounded-lg hover:bg-white/10 transition-colors" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-content" class="p-6 overflow-y-auto space-y-6 text-sm font-sans text-slate-300 leading-relaxed">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <div class="p-4 border-t border-white/10 bg-black/40 flex items-center justify-between">
+        <span class="text-xs font-mono text-white/40">SyncodeX7 Systems Archive</span>
+        <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cyan-500 text-obsidian-950 font-mono text-xs font-bold hover:bg-cyan-400 transition-colors flex items-center space-x-1.5">
+          <span>Explore Source Code on GitHub</span>
+          <span>&nearr;</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  <!-- SCRIPTS -->
+  <script src="canvas-bg.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+/**
+ * ADITYA (SYNCODEX7) PORTFOLIO - CORE LOGIC & INTERACTION ENGINE
+ */
+
+// Project Architecture Data for Deep-Dive Modals
+const PROJECT_SPECS = {
+  snapshot: {
+    title: 'snapshot-forensics',
+    badge: 'RING -2 SMM FORENSICS',
+    repoUrl: 'https://github.com/SyncodeX7/snapshot-forensics',
+    html: `
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/20 text-xs font-mono text-cyan-200">
+          <strong>Firmware Overview:</strong> Periodic physical-memory snapshots from System Management Mode (SMM). Operates at Ring -2 below the OS kernel, allowing uncheatable memory extraction for kernel rootkit detection and forensic analysis.
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Architecture Execution Pipeline</h4>
+        <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+          <div class="flex items-center space-x-2 text-cyan-400 font-semibold">
+            <span>[ QEMU Q35 / EDK II OVMF ]</span>
+            <span>&rarr;</span>
+            <span>[ Periodic SMI Trigger ]</span>
+          </div>
+          <div class="pl-4 text-slate-400">
+            • Customized EDK II / OVMF firmware driver initializes periodic APIC/SMI timers.<br>
+            • CPU transitions execution context into SMRAM (System Management RAM).
+          </div>
+          <div class="flex items-center space-x-2 text-amber-400 font-semibold pt-1">
+            <span>[ SMM Snapshot Engine ]</span>
+            <span>&rarr;</span>
+            <span>[ Volatility 3 Memory Forensic Audit ]</span>
+          </div>
+          <div class="pl-4 text-slate-400">
+            • Dumps physical DRAM pages via DMA-safe buffers without guest OS interruption.<br>
+            • Automated Volatility 3 pipeline validates kernel struct integrity, detecting Direct Kernel Object Modification (DKOM) and hidden processes.
+          </div>
+          <div class="flex items-center space-x-2 text-emerald-400 font-semibold pt-1">
+            <span>[ Web GUI Dashboard & GNOME Boxes Tooling ]</span>
+          </div>
+          <div class="pl-4 text-slate-400">
+            • Real-time web visualization dashboard and benchmarking suite measuring SMI latency overhead down to the microsecond.
+          </div>
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Key Engineering Milestones</h4>
+        <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300 font-sans">
+          <li>Isolated SMM execution space immune to ring-0 rootkits and kernel memory tampering.</li>
+          <li>Full integration with EDK II OVMF builds running on standard QEMU Q35 virtual chipsets.</li>
+          <li>Benchmark suite profiling SMI execution jitter and host performance impact.</li>
+          <li>Web GUI providing instant timeline visualization of memory alterations.</li>
+        </ul>
+      </div>
+    `
+  },
+  blackhole: {
+    title: 'Event-Horizon (Black-Hole)',
+    badge: 'GENERAL RELATIVISTIC VULKAN',
+    repoUrl: 'https://github.com/SyncodeX7/Black-Hole',
+    html: `
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-amber-950/30 border border-amber-500/20 text-xs font-mono text-amber-200">
+          <strong>Physics Engine Overview:</strong> Real-time general-relativistic null-geodesic integrator in curved Schwarzschild spacetime using GPU-accelerated Vulkan compute shaders.
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Relativistic Math & Numerics</h4>
+        <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+          <p>• <strong>Geodesic Equations:</strong> Light ray propagation solved numerically via Runge-Kutta 4th Order (RK4) integration of null trajectories in the Schwarzschild metric:</p>
+          <p class="text-cyan-300 pl-3">ds² = -(1 - 2M/r)dt² + (1 - 2M/r)⁻¹dr² + r²(dθ² + sin²θ dφ²)</p>
+          <p>• <strong>Accretion Disk Physics:</strong> Shakura-Sunyaev thin disk temperature profile with inner cutoff at ISCO (Innermost Stable Circular Orbit, r = 3 r_s).</p>
+          <p>• <strong>Doppler Beaming & Redshift:</strong> Relativistic beaming equation boosting intensity for plasma approaching observer: I_obs = I_emit × δ⁴, where δ is the kinematic Doppler factor.</p>
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Vulkan Pipeline Details</h4>
+        <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300 font-sans">
+          <li>Custom compute dispatch calculating millions of curved ray steps per frame at steady 60fps.</li>
+          <li>SDL2 interactive orbit camera with exposure control and real-time parameter tuning.</li>
+          <li>CPU fallback pipeline for numerical validation and headless CI test suites.</li>
+        </ul>
+      </div>
+    `
+  },
+  bootloader: {
+    title: 'My-UEFI-Bootloader',
+    badge: '100% PURE NASM ASSEMBLY',
+    repoUrl: 'https://github.com/SyncodeX7/My-UEFI-Bootloader',
+    html: `
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/20 text-xs font-mono text-emerald-200">
+          <strong>Bare-Metal Architecture:</strong> Standalone x86_64 UEFI boot manager written from scratch in NASM assembly without libc, EDK2, or GNU-EFI wrappers.
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Implementation Highlights</h4>
+        <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+          <p>• <strong>Systemd-Boot Compatible:</strong> Parses configuration files from <code class="text-amber-300">\\loader\\loader.conf</code> and directory entries from <code class="text-amber-300">\\loader\\entries\\*.conf</code>.</p>
+          <p>• <strong>Device Path Construction:</strong> Constructs UEFI File Device Paths (<code class="text-cyan-300">MEDIA_DEVICE_PATH</code> / <code class="text-cyan-300">MEDIA_FILEPATH_DP</code>) anchored to the boot filesystem handle.</p>
+          <p>• <strong>Chain-Loading:</strong> Executes targets via direct UEFI core services (<code class="text-emerald-300">LoadImage()</code> &amp; <code class="text-emerald-300">StartImage()</code>).</p>
+          <p>• <strong>Interactive Viewport Menu:</strong> Smooth arrow key scrolling, page navigation, and automatic viewport clipping when entries exceed visible rows.</p>
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Zero-Bloat Verification</h4>
+        <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300 font-sans">
+          <li>Zero external runtime dependencies: produces a compact PE32+ executable image.</li>
+          <li>Tested on physical hardware and QEMU OVMF virtualization.</li>
+          <li>Full forward compatibility with the UEFI 2.x specification.</li>
+        </ul>
+      </div>
+    `
+  },
+  lob: {
+    title: 'Limit-Order-Book (LOB)',
+    badge: 'SUB-MICROSECOND RUST HFT',
+    repoUrl: 'https://github.com/SyncodeX7/Limit-Order-Book',
+    html: `
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/20 text-xs font-mono text-cyan-200">
+          <strong>HFT Engine Architecture:</strong> Institutional-grade deterministic matching engine implemented in Rust, engineered for sub-microsecond latency and zero-allocation critical path execution.
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Benchmark & Performance Profile</h4>
+        <div class="grid grid-cols-2 gap-3 font-mono text-xs text-slate-300 mb-2">
+          <div class="p-3 rounded-lg bg-black/50 border border-white/10">
+            <span class="text-white/40 block text-[10px]">p50 MATCHING LATENCY</span>
+            <span class="text-emerald-400 font-bold text-base">50 – 60 ns</span>
+          </div>
+          <div class="p-3 rounded-lg bg-black/50 border border-white/10">
+            <span class="text-white/40 block text-[10px]">THROUGHPUT</span>
+            <span class="text-cyan-400 font-bold text-base">&gt;11,000,000 ops/s</span>
+          </div>
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Mechanical Sympathy & Design</h4>
+        <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+          <p>• <strong>Zero Heap Allocations:</strong> All order nodes, price levels, and order book book-keeping structures are allocated statically in contiguous arena buffers.</p>
+          <p>• <strong>64-Byte Cache-Line Alignment:</strong> Order structs use <code class="text-amber-300">#[repr(align(64))]</code> to eliminate false sharing across CPU cores.</p>
+          <p>• <strong>BBO Fast-Path:</strong> Best Bid &amp; Offer tracked via atomic pointer indices for O(1) instantaneous quote generation.</p>
+        </div>
+      </div>
+    `
+  },
+  sun: {
+    title: 'My-Sun-Simulation',
+    badge: 'PROCEDURAL VULKAN RAYMARCHING',
+    repoUrl: 'https://github.com/SyncodeX7/My-Sun-Simulation',
+    html: `
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-rose-950/30 border border-rose-500/20 text-xs font-mono text-rose-200">
+          <strong>Atmospheric Solar Simulation:</strong> Real-time Vulkan project rendering dynamic solar convection cells, solar flares, and sunspots using volumetric screen-space raymarching.
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Procedural Algorithms</h4>
+        <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+          <p>• <strong>Granulation Convection:</strong> Dynamic solar surface cells driven by 3D procedural Simplex noise evaluating turbulent flow.</p>
+          <p>• <strong>Sunspot Structures:</strong> Structured umbra (dark core) and penumbra filament regions adhering to solar magnetic flux behavior.</p>
+          <p>• <strong>Prominences & Coronal Flares:</strong> Raymarched limb flares extending dynamically into space with turbulent coronal limb darkening.</p>
+          <p>• <strong>SPIR-V Pipeline:</strong> Shaders compiled on the fly with <code class="text-cyan-300">glslc</code>, paired with GLFW 3.4 for lightweight presentation.</p>
+        </div>
+      </div>
+    `
+  }
+};
+
+// Open Project Detail Modal
+function openProjectModal(key) {
+  const data = PROJECT_SPECS[key];
+  if (!data) return;
+
+  document.getElementById('modal-title').textContent = data.title;
+  document.getElementById('modal-badge').textContent = data.badge;
+  document.getElementById('modal-content').innerHTML = data.html;
+  document.getElementById('modal-repo-link').href = data.repoUrl;
+
+  const modal = document.getElementById('project-modal');
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+  const modal = document.getElementById('project-modal');
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+// Command Palette Logic
+function openCommandPalette() {
+  const modal = document.getElementById('cmd-palette-modal');
+  const input = document.getElementById('cmd-input');
+  modal.classList.remove('hidden');
+  input.value = '';
+  filterCommands('');
+  input.focus();
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCommandPalette() {
+  const modal = document.getElementById('cmd-palette-modal');
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function filterCommands(query) {
+  const items = document.querySelectorAll('.cmd-item');
+  const q = query.toLowerCase().trim();
+
+  items.forEach(item => {
+    const text = item.textContent.toLowerCase();
+    if (!q || text.includes(q)) {
+      item.style.display = 'flex';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+
+  // Select first visible
+  const visible = Array.from(items).filter(i => i.style.display !== 'none');
+  items.forEach(i => i.classList.remove('selected'));
+  if (visible.length > 0) {
+    visible[0].classList.add('selected');
+  }
+}
+
+// Copy to Clipboard with Toast
+function copyToClipboard(text, customMsg) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast(customMsg || `Copied "${text}" to clipboard!`);
+  }).catch(() => {
+    showToast('Failed to copy text.');
+  });
+}
+
+function showToast(message) {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  toast.className = 'toast-msg px-4 py-2.5 rounded-xl bg-obsidian-900 border border-cyan-500/40 text-xs font-mono text-cyan-200 shadow-2xl flex items-center space-x-2.5 backdrop-blur-md';
+  toast.innerHTML = `
+    <svg class="w-4 h-4 text-cyan-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span>${message}</span>
+  `;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    toast.style.transition = 'all 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 2500);
+}
+
+// Update Local Time in IST
+function updateLiveTime() {
+  const el = document.getElementById('terminal-live-time');
+  if (!el) return;
+
+  const now = new Date();
+  const options = {
+    timeZone: 'Asia/Kolkata',
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  };
+  const timeStr = new Intl.DateTimeFormat('en-GB', options).format(now);
+  el.textContent = `${timeStr} IST`;
+}
+
+// DOM Ready Setup
+document.addEventListener('DOMContentLoaded', () => {
+  // Live IST Clock
+  updateLiveTime();
+  setInterval(updateLiveTime, 1000);
+
+  // Command Palette Open Trigger
+  const cmdBtn = document.getElementById('cmd-palette-btn');
+  if (cmdBtn) {
+    cmdBtn.addEventListener('click', openCommandPalette);
+  }
+
+  // Keyboard shortcut Ctrl+K / Cmd+K
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const modal = document.getElementById('cmd-palette-modal');
+      if (modal.classList.contains('hidden')) {
+        openCommandPalette();
+      } else {
+        closeCommandPalette();
+      }
+    }
+    if (e.key === 'Escape') {
+      closeCommandPalette();
+      closeProjectModal();
+    }
+  });
+
+  // Cmd palette input filtering & arrow keys
+  const cmdInput = document.getElementById('cmd-input');
+  if (cmdInput) {
+    cmdInput.addEventListener('input', (e) => {
+      filterCommands(e.target.value);
+    });
+
+    cmdInput.addEventListener('keydown', (e) => {
+      const items = Array.from(document.querySelectorAll('.cmd-item')).filter(i => i.style.display !== 'none');
+      const selectedIndex = items.findIndex(i => i.classList.contains('selected'));
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (items.length > 0) {
+          if (selectedIndex >= 0) items[selectedIndex].classList.remove('selected');
+          const next = (selectedIndex + 1) % items.length;
+          items[next].classList.add('selected');
+          items[next].scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (items.length > 0) {
+          if (selectedIndex >= 0) items[selectedIndex].classList.remove('selected');
+          const prev = (selectedIndex - 1 + items.length) % items.length;
+          items[prev].classList.add('selected');
+          items[prev].scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (selectedIndex >= 0 && items[selectedIndex]) {
+          items[selectedIndex].click();
+        }
+      }
+    });
+  }
+
+  // Command items click handling
+  document.querySelectorAll('.cmd-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const action = item.getAttribute('data-action');
+      closeCommandPalette();
+
+      if (action === 'goto') {
+        const target = item.getAttribute('data-target');
+        const el = document.querySelector(target);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else if (action === 'url') {
+        const url = item.getAttribute('data-url');
+        if (url) window.open(url, '_blank', 'noopener,noreferrer');
+      } else if (action === 'copy') {
+        const text = item.getAttribute('data-text');
+        if (text) copyToClipboard(text);
+      }
+    });
+  });
+
+  // Project Category Filtering
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.classList.remove('border-cyan-500/50', 'bg-cyan-500/10', 'text-cyan-300');
+        b.classList.add('border-white/10', 'bg-white/[0.02]', 'text-white/60');
+      });
+
+      btn.classList.add('active');
+      btn.classList.remove('border-white/10', 'bg-white/[0.02]', 'text-white/60');
+      btn.classList.add('border-cyan-500/50', 'bg-cyan-500/10', 'text-cyan-300');
+
+      const filter = btn.getAttribute('data-filter');
+
+      projectCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          card.style.display = 'flex';
+          card.style.animation = 'fadeIn 0.3s ease forwards';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Copy Email Buttons
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+      const email = copyEmailBtn.getAttribute('data-email');
+      copyToClipboard(email, 'Email copied to clipboard!');
+      const span = document.getElementById('copy-email-text');
+      if (span) {
+        const orig = span.textContent;
+        span.textContent = 'Copied to clipboard!';
+        setTimeout(() => { span.textContent = orig; }, 2000);
+      }
+    });
+  }
+
+  // Custom Cursor Follower Glow
+  const glow = document.getElementById('cursor-glow');
+  if (glow && window.matchMedia('(pointer: fine)').matches) {
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let currentX = mouseX;
+    let currentY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function loopCursor() {
+      currentX += (mouseX - currentX) * 0.15;
+      currentY += (mouseY - currentY) * 0.15;
+      glow.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(loopCursor);
+    }
+    loopCursor();
+  }
+
+  // Mobile Menu Toggle
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (mobileBtn && mobileMenu) {
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  }
+});
