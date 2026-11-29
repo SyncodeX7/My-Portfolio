@@ -263,8 +263,8 @@
 
           <!-- Project Category Filter Buttons -->
           <div class="flex flex-wrap gap-2 mt-6 md:mt-0 font-mono text-xs" id="project-filters">
-            <button class="filter-btn active px-3.5 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-300 transition-all" data-filter="all">All (5)</button>
-            <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="security">Systems &amp; Security (2)</button>
+            <button class="filter-btn active px-3.5 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-300 transition-all" data-filter="all">All (6)</button>
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="security">Systems &amp; Security (3)</button>
             <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="graphics">Graphics &amp; Physics (2)</button>
             <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="performance">Tools &amp; Low-Latency (1)</button>
           </div>
@@ -598,6 +598,117 @@
               <a href="https://github.com/SyncodeX7/Limit-Order-Book" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
                 <span>GitHub Repo</span>
                 <span>&nearr;</span>
+              </a>
+            </div>
+
+          </article>
+
+          <!-- BENTO ITEM 6 (FULL-WIDTH RESEARCH CARD): Below the Operating System (Research Paper) -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-violet-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden md:col-span-2 lg:col-span-3" data-category="security">
+
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-violet-400 via-cyan-400 to-amber-400 opacity-90"></div>
+
+            <div class="p-7 sm:p-8">
+
+              <!-- Header -->
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                <div class="flex items-start space-x-3">
+                  <div class="w-11 h-11 rounded-xl bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-violet-300 flex-shrink-0">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[11px] font-mono text-violet-300 font-bold uppercase tracking-wider">Research Publication &bull; November 2026</span>
+                      <span class="px-2 py-0.5 text-[9px] font-mono bg-violet-500/20 text-violet-200 border border-violet-500/40 rounded-full font-bold">Companion Paper</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-violet-300 transition-colors">Below the Operating System</h3>
+                    <p class="text-sm font-sans text-slate-400 italic mt-1">Periodic Firmware-Level Memory Snapshots for Crash &amp; Compromise Forensics</p>
+                  </div>
+                </div>
+
+                <span class="px-2.5 py-1 text-xs font-mono bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-md">
+                  SMM &bull; Volatility 3
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Narrative & Actions -->
+                <div class="lg:col-span-8">
+                  <p class="text-sm font-sans text-slate-300 leading-relaxed mb-5">
+                    The research paper behind <span class="text-white font-medium">snapshot-forensics</span>: OS-independent physical-memory acquisition driven by a chipset timer inside System Management Mode. It formalises the threat model and five-axis design space, then evaluates four capture strategies &mdash; full copy, FNV-1a hash-incremental, page-table dirty-bit incremental, and bounded-latency sliced capture &mdash; on an EDK II/OVMF QEMU Q35 prototype with a Linux 6.12 guest. Volatility 3 reconstructs live guest processes from every mode, including multi-tick sliced images.
+                  </p>
+
+                  <div class="flex flex-wrap gap-1.5 mb-5">
+                    <span class="tag-chip">Firmware Forensics</span>
+                    <span class="tag-chip">SMM (Ring -2)</span>
+                    <span class="tag-chip">UEFI / OVMF</span>
+                    <span class="tag-chip">Memory Forensics</span>
+                    <span class="tag-chip">Volatility 3</span>
+                    <span class="tag-chip">QEMU Q35</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openProjectModal('paper')" class="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border border-violet-500/30 font-mono text-xs font-semibold transition-colors">
+                      <span>Read Abstract &amp; Results</span>
+                      <span>&rarr;</span>
+                    </button>
+
+                    <a href="https://github.com/SyncodeX7/snapshot-forensics/blob/main/paper%20with%20impl%20v2.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10 font-mono text-xs font-semibold transition-colors">
+                      <svg class="w-3.5 h-3.5 text-rose-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                      </svg>
+                      <span>Paper (PDF)</span>
+                      <span class="text-violet-300">&nearr;</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Empirical Results Panel -->
+                <div class="lg:col-span-4">
+                  <div class="h-full p-4 rounded-xl bg-black/50 border border-white/[0.08]">
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="text-[10px] font-mono uppercase text-white/50 tracking-wider font-semibold">Empirical Results</span>
+                      <span class="text-[9px] font-mono text-white/35">QEMU 11.1.1 / KVM</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 font-mono">
+                      <div class="p-2.5 rounded-lg bg-violet-500/[0.07] border border-violet-500/20">
+                        <div class="text-[9px] text-white/40 uppercase tracking-wider">Tracked Memory</div>
+                        <div class="text-sm text-white font-bold mt-0.5">109,016 pages</div>
+                        <div class="text-[10px] text-violet-300/80">425.8 MiB tracked</div>
+                      </div>
+                      <div class="p-2.5 rounded-lg bg-emerald-500/[0.07] border border-emerald-500/20">
+                        <div class="text-[9px] text-white/40 uppercase tracking-wider">Hash Integrity</div>
+                        <div class="text-sm text-emerald-300 font-bold mt-0.5">0 mismatches</div>
+                        <div class="text-[10px] text-emerald-300/70">FNV-1a per page</div>
+                      </div>
+                      <div class="p-2.5 rounded-lg bg-amber-500/[0.07] border border-amber-500/20">
+                        <div class="text-[9px] text-white/40 uppercase tracking-wider">Worst-Case Stall</div>
+                        <div class="text-sm text-amber-300 font-bold mt-0.5">24.3 ms</div>
+                        <div class="text-[10px] text-amber-300/70">0.112% overhead</div>
+                      </div>
+                      <div class="p-2.5 rounded-lg bg-cyan-500/[0.07] border border-cyan-500/20">
+                        <div class="text-[9px] text-white/40 uppercase tracking-wider">Incremental Writes</div>
+                        <div class="text-sm text-cyan-300 font-bold mt-0.5">&minus;82%</div>
+                        <div class="text-[10px] text-cyan-300/70">5,110 &rarr; 904 MiB</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-7 sm:px-8 py-4 bg-white/[0.02] border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+              <span class="text-[11px] font-mono text-white/45">Aditya Vardhan &bull; Independent Research &bull; November 2026</span>
+
+              <a href="https://github.com/SyncodeX7/snapshot-forensics" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 text-xs font-mono text-white/90 hover:text-white px-3.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-colors font-medium">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>SyncodeX7/snapshot-forensics</span>
+                <span class="text-violet-300">&nearr;</span>
               </a>
             </div>
 
@@ -1084,6 +1195,14 @@
           <span class="text-[10px] text-white/40">GitHub &nearr;</span>
         </button>
 
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/snapshot-forensics/blob/main/paper%20with%20impl%20v2.pdf">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-violet-400">&bull;</span>
+            <span>Read Research Paper &mdash; Below the Operating System</span>
+          </div>
+          <span class="text-[10px] text-white/40">PDF &nearr;</span>
+        </button>
+
         <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/Black-Hole">
           <div class="flex items-center space-x-2.5">
             <span class="text-amber-400">&bull;</span>
@@ -1170,7 +1289,7 @@
       <div class="p-4 border-t border-white/10 bg-black/40 flex items-center justify-between">
         <span class="text-xs font-mono text-white/40">SyncodeX7 Systems Archive</span>
         <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cyan-500 text-obsidian-950 font-mono text-xs font-bold hover:bg-cyan-400 transition-colors flex items-center space-x-1.5">
-          <span>Explore Source Code on GitHub</span>
+          <span id="modal-repo-label">Explore Source Code on GitHub</span>
           <span>&nearr;</span>
         </a>
       </div>

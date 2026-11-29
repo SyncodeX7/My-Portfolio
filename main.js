@@ -52,6 +52,112 @@ const PROJECT_SPECS = {
       </div>
     `
   },
+  paper: {
+    title: 'Below the Operating System',
+    badge: 'RESEARCH PAPER • FIRMWARE FORENSICS',
+    repoUrl: 'https://github.com/SyncodeX7/snapshot-forensics/blob/main/paper%20with%20impl%20v2.pdf',
+    linkLabel: 'Download Paper (PDF)',
+    html: `
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-violet-950/30 border border-violet-500/20 text-xs font-mono text-violet-200">
+          <strong>Abstract:</strong> Tools that diagnose crashed or compromised computers typically depend on the very operating system they are trying to diagnose. This paper presents a firmware-level alternative: using System Management Mode (SMM) to take periodic snapshots of physical memory from a chipset timer interrupt, independent of OS health. It defines a threat model, maps the design space, and evaluates a working EDK II/OVMF prototype on QEMU/KVM Q35 with a Linux 6.12.58 guest.
+        </div>
+
+        <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-1.5">
+          <div><span class="text-white/40">Author:</span> <span class="text-white">Aditya Vardhan</span></div>
+          <div><span class="text-white/40">Published:</span> <span class="text-violet-300">November 2026</span> &bull; Independent Research Study</div>
+          <div><span class="text-white/40">Keywords:</span> firmware, UEFI, System Management Mode, memory forensics, checkpointing, crash analysis, OVMF, OS-independent security</div>
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Threat Model &amp; Design Goals</h4>
+        <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+          <p>&bull; <strong>Adversary:</strong> Ring-0 kernel code execution attempting to hide processes, subvert in-OS acquisition tools, or wipe volatile artefacts &mdash; plus accidental kernel bugs, deadlocks, and panics.</p>
+          <p>&bull; <strong>Trust assumptions:</strong> Authentic write-protected firmware, SMRAM locks (D_LCK / SMRR) engaged before bootloader execution, and chipset lock bits preventing the OS from reprogramming the periodic SMI timer.</p>
+          <p>&bull; <strong>Goals:</strong> OS independence, snapshot integrity, bounded disruption, Volatility 3 forensic utility, and buffer confidentiality.</p>
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Four Capture Strategies</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
+          <div class="p-3 rounded-lg bg-black/50 border border-cyan-500/20">
+            <span class="text-cyan-300 font-bold">Mode A &mdash; Full Copy</span>
+            <p class="text-slate-400 mt-1">Copies every tracked page on every tick. Single-SMI atomic, but stall scales linearly with RAM.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-black/50 border border-amber-500/20">
+            <span class="text-amber-300 font-bold">Mode B &mdash; Hash Incremental</span>
+            <p class="text-slate-400 mt-1">32-bit folded FNV-1a digest per 4 KiB page; copies only pages that differ from the baseline.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-black/50 border border-emerald-500/20">
+            <span class="text-emerald-300 font-bold">Mode C &mdash; Dirty-Bit Incremental</span>
+            <p class="text-slate-400 mt-1">Walks 4-level x86-64 page tables from each core's CR3 and filters on the hardware Dirty bit without clearing it.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-black/50 border border-violet-500/20">
+            <span class="text-violet-300 font-bold">Mode D &mdash; Sliced Full</span>
+            <p class="text-slate-400 mt-1">Copies at most Pmax pages per SMI using a persistent cursor, bounding worst-case latency.</p>
+          </div>
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Empirical Results &bull; 8 s SMI Period</h4>
+        <div class="overflow-x-auto rounded-xl border border-white/10 bg-black/60">
+          <table class="w-full text-left text-[11px] font-mono text-slate-300">
+            <thead>
+              <tr class="text-white/40 border-b border-white/10">
+                <th class="p-3 font-semibold">Mode</th>
+                <th class="p-3 font-semibold">Copied</th>
+                <th class="p-3 font-semibold">SMI Total</th>
+                <th class="p-3 font-semibold">Worst SMI</th>
+                <th class="p-3 font-semibold">Overhead</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-white/[0.06]">
+                <td class="p-3 text-cyan-300">A (Full)</td>
+                <td class="p-3">5,110.0 MiB</td>
+                <td class="p-3">1,203.0 ms</td>
+                <td class="p-3">294.2 ms</td>
+                <td class="p-3">1.253%</td>
+              </tr>
+              <tr class="border-b border-white/[0.06]">
+                <td class="p-3 text-amber-300">B (Hash)</td>
+                <td class="p-3">904.0 MiB</td>
+                <td class="p-3">244.6 ms</td>
+                <td class="p-3">97.9 ms</td>
+                <td class="p-3">0.255%</td>
+              </tr>
+              <tr class="border-b border-white/[0.06]">
+                <td class="p-3 text-emerald-300">C (Dirty)</td>
+                <td class="p-3">904.0 MiB</td>
+                <td class="p-3">218.9 ms</td>
+                <td class="p-3">103.6 ms</td>
+                <td class="p-3">0.228%</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-violet-300">D (Sliced)</td>
+                <td class="p-3">425.8 MiB</td>
+                <td class="p-3">188.6 ms</td>
+                <td class="p-3">24.3 ms</td>
+                <td class="p-3">0.112%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] font-mono text-white/40">1 GiB guest, 512 MiB reserved ring buffer, 109,016 tracked pages (425.8 MiB). Incremental modes cut write volume by 82%; sliced capture reduced worst-case stall 12.1&times; versus Mode A.</p>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Forensic Validation</h4>
+        <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300 font-sans">
+          <li>100% coverage of 109,016 tracked pages with zero FNV-1a hash mismatches across all four modes.</li>
+          <li>Volatility 3 <code class="text-cyan-300">linux.pslist</code> reconstructed PID 1 (init) and PIDs 70&ndash;73 (snapw0&ndash;snapw3) with 100% precision &mdash; including Mode D's 14-tick sliced image.</li>
+          <li>After controlled SysRq-c kernel panics, the reserved ring buffer retained the complete pre-crash process and memory state.</li>
+        </ul>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Limitations &amp; Future Work</h4>
+        <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+          <p>&bull; SMM memory-access policy must be narrowed from a broad PCD relaxation to explicit page-table mappings covering only validated RAM and the reserved buffer.</p>
+          <p>&bull; The QEMU ICH9 timer has an 8-second minimum period; real hardware needs chipset-specific PCH/FCH drivers and bare-metal validation.</p>
+          <p>&bull; Future work targets hardware-enforced buffer encryption, adaptive periodic + NMI/watchdog triggering, and evaluation on physical x86 platforms.</p>
+        </div>
+      </div>
+    `
+  },
   blackhole: {
     title: 'Event-Horizon (Black-Hole)',
     badge: 'GENERAL RELATIVISTIC VULKAN',
@@ -168,6 +274,7 @@ function openProjectModal(key) {
   document.getElementById('modal-badge').textContent = data.badge;
   document.getElementById('modal-content').innerHTML = data.html;
   document.getElementById('modal-repo-link').href = data.repoUrl;
+  document.getElementById('modal-repo-label').textContent = data.linkLabel || 'Explore Source Code on GitHub';
 
   const modal = document.getElementById('project-modal');
   modal.classList.remove('hidden');
