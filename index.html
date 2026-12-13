@@ -138,15 +138,12 @@
   </header>
 
   <main>
-    <!-- HERO SECTION with Schwarzschild Black Hole Accretion Disk Canvas -->
+    <!-- HERO SECTION -->
     <section class="relative min-h-[94vh] flex items-center justify-center pt-24 pb-16 overflow-hidden" id="hero">
       
-      <!-- Interactive Schwarzschild Raymarching Accretion Canvas -->
-      <canvas id="hero-blackhole-canvas" class="absolute inset-0 w-full h-full object-cover z-0 opacity-80 transition-opacity duration-1000" aria-label="Interactive simulation of Schwarzschild black hole gravitational lensing and accretion disk"></canvas>
-      
-      <!-- Vignette and Radial Fade Overlay -->
-      <div class="absolute inset-0 pointer-events-none z-[1] bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/60"></div>
-      <div class="absolute inset-0 pointer-events-none z-[1] bg-[radial-gradient(ellipse_at_center,rgba(7,8,11,0)_0%,rgba(7,8,11,0.75)_65%,rgba(7,8,11,0.98)_100%)]"></div>
+      <!-- Ambient Radial Glow -->
+      <div class="absolute inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.10)_0%,rgba(7,8,11,0)_55%)]"></div>
+      <div class="absolute inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(251,191,36,0.06)_0%,rgba(7,8,11,0)_50%)]"></div>
 
       <!-- Hero Content Container -->
       <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
@@ -165,7 +162,7 @@
         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-sans font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-6">
           Engineering Bare-Metal Firmware &amp; 
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-amber-300 to-amber-500">
-            Relativistic GPU Physics.
+            Custom Secure Kernels.
           </span>
         </h1>
 
@@ -237,7 +234,7 @@
 
       <!-- Mouse Interactive Hint -->
       <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex flex-col items-center pointer-events-none opacity-40 hover:opacity-80 transition-opacity">
-        <span class="text-[10px] font-mono tracking-widest uppercase text-white/70 mb-1">Accretion Disk Simulation &bull; Scroll Down</span>
+        <span class="text-[10px] font-mono tracking-widest uppercase text-white/70 mb-1">Systems &amp; Firmware Engineering &bull; Scroll Down</span>
         <div class="w-4 h-6 rounded-full border border-white/30 flex items-start justify-center p-1">
           <div class="w-1 h-1.5 bg-cyan-400 rounded-full animate-bounce"></div>
         </div>
@@ -263,9 +260,9 @@
 
           <!-- Project Category Filter Buttons -->
           <div class="flex flex-wrap gap-2 mt-6 md:mt-0 font-mono text-xs" id="project-filters">
-            <button class="filter-btn active px-3.5 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-300 transition-all" data-filter="all">All (6)</button>
-            <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="security">Systems &amp; Security (3)</button>
-            <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="graphics">Graphics &amp; Physics (2)</button>
+            <button class="filter-btn active px-3.5 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-300 transition-all" data-filter="all">All (7)</button>
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="security">Systems &amp; Security (5)</button>
+            <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="graphics">Graphics &amp; Physics (1)</button>
             <button class="filter-btn px-3.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20 transition-all" data-filter="performance">Tools &amp; Low-Latency (1)</button>
           </div>
         </div>
@@ -435,55 +432,55 @@
 
           </article>
 
-          <!-- BENTO ITEM 3: My-Sun-Simulation -->
-          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="graphics">
+          <!-- BENTO ITEM 3: Zuse-Kernel -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="security">
             
-            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-500 to-rose-500 opacity-90"></div>
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-400 to-cyan-400 opacity-90"></div>
 
             <div class="p-7">
               
               <div class="flex items-start justify-between mb-4">
                 <div class="flex items-center space-x-3">
-                  <div class="w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.07 7.07l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
                     </svg>
                   </div>
                   <div>
-                    <span class="text-[10px] font-mono text-rose-400 font-bold uppercase tracking-wider">Atmospheric Raymarching</span>
-                    <h3 class="text-xl font-bold text-white group-hover:text-rose-300 transition-colors">My-Sun-Simulation</h3>
+                    <span class="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">Secure Unix-Like Kernel</span>
+                    <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">Zuse-Kernel</h3>
                   </div>
                 </div>
 
-                <span class="px-2 py-0.5 text-[10px] font-mono bg-rose-500/10 text-rose-300 border border-rose-500/20 rounded-md">
-                  C++ &bull; Vulkan
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 rounded-md">
+                  Rust
                 </span>
               </div>
 
               <p class="text-xs font-sans text-slate-300 leading-relaxed mb-5">
-                A C++ Vulkan project that renders a dynamic, realistic Sun with solar flares, granulation convection cells using 3D Simplex noise, sunspot umbra/penumbra structures, and coronal atmospheric limb darkening.
+                A security-first Unix-like kernel for x86_64 written entirely in Rust, aiming for full POSIX support. Boots as a UEFI application, takes over the hardware directly, and runs a ring-3 user shell over a native <code class="text-emerald-300 font-mono text-xs">int 0x80</code> syscall interface.
               </p>
 
               <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70 mb-5">
-                <div><span class="text-rose-400">&bull;</span> Dynamic 3D Noise Convection Cells</div>
-                <div><span class="text-rose-400">&bull;</span> Solar Prominences &amp; Limb Flares</div>
-                <div><span class="text-rose-400">&bull;</span> SPIR-V Pipeline &bull; GLFW 3.4</div>
+                <div><span class="text-emerald-400">&bull;</span> W^X User Memory + Guard Pages</div>
+                <div><span class="text-emerald-400">&bull;</span> SMEP / SMAP + Explicit User-Copy Windows</div>
+                <div><span class="text-emerald-400">&bull;</span> SHA-256 Pinned Kernel Image Verification</div>
               </div>
 
               <div class="flex flex-wrap gap-1.5 mb-6">
-                <span class="tag-chip">Vulkan</span>
-                <span class="tag-chip">C++17</span>
-                <span class="tag-chip">Raymarching</span>
-                <span class="tag-chip">SPIR-V</span>
+                <span class="tag-chip">Rust</span>
+                <span class="tag-chip">x86_64</span>
+                <span class="tag-chip">POSIX</span>
+                <span class="tag-chip">Memory Safety</span>
               </div>
 
             </div>
 
             <div class="px-7 py-3.5 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between">
-              <button onclick="openProjectModal('sun')" class="text-xs font-mono text-rose-400 hover:text-rose-300 font-semibold">
+              <button onclick="openProjectModal('zuse-kernel')" class="text-xs font-mono text-emerald-400 hover:text-emerald-300 font-semibold">
                 Details &rarr;
               </button>
-              <a href="https://github.com/SyncodeX7/My-Sun-Simulation" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
+              <a href="https://github.com/SyncodeX7/Zuse-Kernel" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
                 <span>GitHub Repo</span>
                 <span>&nearr;</span>
               </a>
@@ -491,8 +488,8 @@
 
           </article>
 
-          <!-- BENTO ITEM 4: My-UEFI-Bootloader -->
-          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="security">
+          <!-- BENTO ITEM 4 (2-SPAN): Zuse-Bootloader -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden md:col-span-2 lg:col-span-2" data-category="security">
             
             <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-400 to-cyan-400 opacity-90"></div>
 
@@ -507,7 +504,7 @@
                   </div>
                   <div>
                     <span class="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">Bare-Metal Firmware</span>
-                    <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">My-UEFI-Bootloader</h3>
+                    <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">Zuse-Bootloader</h3>
                   </div>
                 </div>
 
@@ -517,13 +514,20 @@
               </div>
 
               <p class="text-xs font-sans text-slate-300 leading-relaxed mb-5">
-                Lightweight, standalone x86_64 UEFI boot manager written entirely in NASM assembly without external C runtime, libc, GNU-EFI, or EDK2 wrappers. Parses Boot Loader Specification (<code class="text-emerald-300 font-mono text-xs">\loader\entries\*.conf</code>) and chain-loads images.
+                Lightweight, standalone x86_64 UEFI boot manager written entirely in NASM assembly without external C runtime, libc, GNU-EFI, or EDK2 wrappers. Parses Boot Loader Specification (<code class="text-emerald-300 font-mono text-xs">\loader\entries\*.conf</code>), forwards kernel command lines, and chain-loads images.
               </p>
 
-              <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70 mb-5">
-                <div><span class="text-emerald-400">&bull;</span> 100% Pure NASM Assembly</div>
-                <div><span class="text-emerald-400">&bull;</span> Systemd-boot compatible configuration</div>
-                <div><span class="text-emerald-400">&bull;</span> MEDIA_DEVICE_PATH chain-loading</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70">
+                  <div><span class="text-emerald-400">&bull;</span> 100% Pure NASM Assembly</div>
+                  <div><span class="text-emerald-400">&bull;</span> Systemd-boot compatible config</div>
+                  <div><span class="text-emerald-400">&bull;</span> MEDIA_DEVICE_PATH chain-loading</div>
+                </div>
+                <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70">
+                  <div><span class="text-cyan-400">&bull;</span> LoadOptions cmdline forwarding</div>
+                  <div><span class="text-cyan-400">&bull;</span> Optional pinned SHA-256 verification</div>
+                  <div><span class="text-cyan-400">&bull;</span> Esc &rarr; UEFI firmware setup reboot</div>
+                </div>
               </div>
 
               <div class="flex flex-wrap gap-1.5 mb-6">
@@ -531,6 +535,7 @@
                 <span class="tag-chip">UEFI 2.x</span>
                 <span class="tag-chip">Bare-Metal</span>
                 <span class="tag-chip">PE/COFF</span>
+                <span class="tag-chip">Boot Loader Spec</span>
               </div>
 
             </div>
@@ -539,7 +544,7 @@
               <button onclick="openProjectModal('bootloader')" class="text-xs font-mono text-emerald-400 hover:text-emerald-300 font-semibold">
                 Details &rarr;
               </button>
-              <a href="https://github.com/SyncodeX7/My-UEFI-Bootloader" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
+              <a href="https://github.com/SyncodeX7/Zuse-Bootloader" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
                 <span>GitHub Repo</span>
                 <span>&nearr;</span>
               </a>
@@ -547,8 +552,72 @@
 
           </article>
 
-          <!-- BENTO ITEM 5: Limit-Order-Book -->
-          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="performance">
+          <!-- BENTO ITEM 5 (2-SPAN): MeThor -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-violet-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden md:col-span-2 lg:col-span-2" data-category="security">
+            
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-violet-400 to-rose-400 opacity-90"></div>
+
+            <div class="p-7">
+              
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-lg bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-violet-300">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-mono text-violet-300 font-bold uppercase tracking-wider">Encrypted-Traffic Forensics</span>
+                    <h3 class="text-xl font-bold text-white group-hover:text-violet-300 transition-colors">MeThor</h3>
+                  </div>
+                </div>
+
+                <span class="px-2 py-0.5 text-[10px] font-mono bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-md">
+                  Python
+                </span>
+              </div>
+
+              <p class="text-xs font-sans text-slate-300 leading-relaxed mb-5">
+                Encrypted-traffic metadata forensics CLI — no keys needed. Fingerprints TLS 1.3, DoH, and DoT sessions by SNI, JA3/JA4/JA4S hashes, timing and size patterns, and flow statistics, then correlates them against threat-intel feeds with statistical anomaly detection and YARA-like rules.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70">
+                  <div><span class="text-violet-300">&bull;</span> Live AF_PACKET capture</div>
+                  <div><span class="text-violet-300">&bull;</span> Native libpcap parser (no tshark)</div>
+                  <div><span class="text-violet-300">&bull;</span> JA3 / JA4 / JA4S fingerprints</div>
+                </div>
+                <div class="p-3 rounded-lg bg-black/40 border border-white/[0.05] text-[11px] font-mono space-y-1 text-white/70">
+                  <div><span class="text-rose-300">&bull;</span> Beaconing &amp; exfiltration detection</div>
+                  <div><span class="text-rose-300">&bull;</span> Threat-intel: JSON, MISP, STIX 2.1</div>
+                  <div><span class="text-rose-300">&bull;</span> Table, JSON, CSV, Splunk, STIX output</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Network Forensics</span>
+                <span class="tag-chip">TLS / JA4</span>
+                <span class="tag-chip">Threat Intel</span>
+                <span class="tag-chip">PCAP</span>
+              </div>
+
+            </div>
+
+            <div class="px-7 py-3.5 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between">
+              <button onclick="openProjectModal('methor')" class="text-xs font-mono text-violet-300 hover:text-violet-200 font-semibold">
+                Details &rarr;
+              </button>
+              <a href="https://github.com/SyncodeX7/MeThor" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-white/70 hover:text-white flex items-center space-x-1">
+                <span>GitHub Repo</span>
+                <span>&nearr;</span>
+              </a>
+            </div>
+
+          </article>
+
+          <!-- BENTO ITEM 6: Limit-Order-Book -->
+          <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden md:col-span-2 lg:col-span-1" data-category="performance">
             
             <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 to-indigo-400 opacity-90"></div>
 
@@ -603,7 +672,7 @@
 
           </article>
 
-          <!-- BENTO ITEM 6 (FULL-WIDTH RESEARCH CARD): Below the Operating System (Research Paper) -->
+          <!-- BENTO ITEM 7 (FULL-WIDTH RESEARCH CARD): Below the Operating System (Research Paper) -->
           <article class="project-card group relative rounded-2xl bg-obsidian-900/90 border border-white/[0.09] hover:border-violet-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden md:col-span-2 lg:col-span-3" data-category="security">
 
             <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-violet-400 via-cyan-400 to-amber-400 opacity-90"></div>
@@ -1211,18 +1280,26 @@
           <span class="text-[10px] text-white/40">GitHub &nearr;</span>
         </button>
 
-        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/My-Sun-Simulation">
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/Zuse-Kernel">
           <div class="flex items-center space-x-2.5">
-            <span class="text-rose-400">&bull;</span>
-            <span>Open My-Sun-Simulation Repo</span>
+            <span class="text-emerald-400">&bull;</span>
+            <span>Open Zuse-Kernel (Rust) Repo</span>
           </div>
           <span class="text-[10px] text-white/40">GitHub &nearr;</span>
         </button>
 
-        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/My-UEFI-Bootloader">
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/Zuse-Bootloader">
           <div class="flex items-center space-x-2.5">
             <span class="text-emerald-400">&bull;</span>
-            <span>Open My-UEFI-Bootloader (NASM) Repo</span>
+            <span>Open Zuse-Bootloader (NASM) Repo</span>
+          </div>
+          <span class="text-[10px] text-white/40">GitHub &nearr;</span>
+        </button>
+
+        <button class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-white/10 text-white/80 hover:text-white transition-colors" data-action="url" data-url="https://github.com/SyncodeX7/MeThor">
+          <div class="flex items-center space-x-2.5">
+            <span class="text-violet-400">&bull;</span>
+            <span>Open MeThor (Traffic Forensics) Repo</span>
           </div>
           <span class="text-[10px] text-white/40">GitHub &nearr;</span>
         </button>
@@ -1301,7 +1378,6 @@
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
   <!-- SCRIPTS -->
-  <script src="canvas-bg.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

@@ -186,9 +186,9 @@ const PROJECT_SPECS = {
     `
   },
   bootloader: {
-    title: 'My-UEFI-Bootloader',
+    title: 'Zuse-Bootloader',
     badge: '100% PURE NASM ASSEMBLY',
-    repoUrl: 'https://github.com/SyncodeX7/My-UEFI-Bootloader',
+    repoUrl: 'https://github.com/SyncodeX7/Zuse-Bootloader',
     html: `
       <div class="space-y-4">
         <div class="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/20 text-xs font-mono text-emerald-200">
@@ -243,23 +243,59 @@ const PROJECT_SPECS = {
       </div>
     `
   },
-  sun: {
-    title: 'My-Sun-Simulation',
-    badge: 'PROCEDURAL VULKAN RAYMARCHING',
-    repoUrl: 'https://github.com/SyncodeX7/My-Sun-Simulation',
+  'zuse-kernel': {
+    title: 'Zuse-Kernel',
+    badge: 'SECURE RUST KERNEL',
+    repoUrl: 'https://github.com/SyncodeX7/Zuse-Kernel',
     html: `
       <div class="space-y-4">
-        <div class="p-4 rounded-xl bg-rose-950/30 border border-rose-500/20 text-xs font-mono text-rose-200">
-          <strong>Atmospheric Solar Simulation:</strong> Real-time Vulkan project rendering dynamic solar convection cells, solar flares, and sunspots using volumetric screen-space raymarching.
+        <div class="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/20 text-xs font-mono text-emerald-200">
+          <strong>Kernel Overview:</strong> Security-first Unix-like kernel for x86_64 written entirely in Rust, targeting a small but complete POSIX system that boots to a usable shell. Inspired by Redox OS and named after Konrad Zuse.
         </div>
 
-        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Procedural Algorithms</h4>
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Bare-Metal Boot Path</h4>
         <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
-          <p>• <strong>Granulation Convection:</strong> Dynamic solar surface cells driven by 3D procedural Simplex noise evaluating turbulent flow.</p>
-          <p>• <strong>Sunspot Structures:</strong> Structured umbra (dark core) and penumbra filament regions adhering to solar magnetic flux behavior.</p>
-          <p>• <strong>Prominences & Coronal Flares:</strong> Raymarched limb flares extending dynamically into space with turbulent coronal limb darkening.</p>
-          <p>• <strong>SPIR-V Pipeline:</strong> Shaders compiled on the fly with <code class="text-cyan-300">glslc</code>, paired with GLFW 3.4 for lightweight presentation.</p>
+          <p>• <strong>UEFI Ownership:</strong> Boots via Zuse-Bootloader, exits UEFI boot services, and owns the hardware directly.</p>
+          <p>• <strong>Privilege Setup:</strong> GDT with kernel/user segments, TSS, IDT, PIC remapping, 100 Hz PIT, PS/2 keyboard, and RTC.</p>
+          <p>• <strong>Memory:</strong> 16 GiB identity direct map from 2 MiB pages plus a first-fit heap with splitting and coalescing.</p>
+          <p>• <strong>User Space:</strong> ELF64 loader, ring-3 shell, per-process page tables and kernel stacks, round-robin scheduling, <code class="text-cyan-300">exec</code>, and <code class="text-cyan-300">int 0x80</code> syscalls.</p>
         </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Security Model</h4>
+        <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300 font-sans">
+          <li>Every user pointer is treated as hostile: range and mapping checks return <code class="text-emerald-300">EFAULT</code> instead of guessing.</li>
+          <li>No user page is ever writable and executable at the same time; every user stack has a guard page below it.</li>
+          <li>SMEP and SMAP enforced when supported, with explicit user-copy windows.</li>
+          <li>A faulting user process dies alone instead of taking the kernel down.</li>
+          <li>The booted image is verified against a SHA-256 digest pinned inside the loader; a mismatched kernel is never started.</li>
+        </ul>
+      </div>
+    `
+  },
+  methor: {
+    title: 'MeThor',
+    badge: 'ENCRYPTED-TRAFFIC FORENSICS',
+    repoUrl: 'https://github.com/SyncodeX7/MeThor',
+    html: `
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-violet-950/30 border border-violet-500/20 text-xs font-mono text-violet-200">
+          <strong>Forensics Overview:</strong> Encrypted-traffic metadata forensics CLI that needs no keys. Fingerprints TLS 1.3, DoH, and DoT sessions by timing, size patterns, SNI, and JA3/JA4/JA4S hashes, then correlates flows against threat-intel feeds.
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Capture &amp; Inspection</h4>
+        <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+          <p>• <strong>Inputs:</strong> Live capture from any interface via raw sockets (<code class="text-amber-300">AF_PACKET</code>) and PCAP analysis with a native libpcap parser — no tshark or Zeek required.</p>
+          <p>• <strong>TLS Parsing:</strong> ClientHello SNI, TLS version, cipher suites, extensions, and ALPN, plus HTTP/2 settings fingerprinting and Encrypted Client Hello (ECH) detection.</p>
+          <p>• <strong>Fingerprints:</strong> JA3, JA4, and JA4S client/server hello hashing.</p>
+        </div>
+
+        <h4 class="text-sm font-mono text-white font-bold uppercase tracking-wider">Detection &amp; Output</h4>
+        <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-300 font-sans">
+          <li>Flow statistics: packets, bytes, duration, inter-arrival times, size distribution, throughput, and forward/reverse ratio.</li>
+          <li>Statistical anomaly detection with z-score baselining for beaconing, exfiltration, and DoH.</li>
+          <li>YARA-like rule engine matching JA3/JA4/SNI/ports/anomaly/threat/beaconing/exfil, with JSON, URL, MISP, and STIX 2.1 threat-intel correlation.</li>
+          <li>Outputs as table, JSON, CSV, Splunk KV, or STIX 2.1 bundle, with a Rich TUI live-flow dashboard.</li>
+        </ul>
       </div>
     `
   }
